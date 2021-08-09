@@ -25,3 +25,7 @@ Det er i tilegg et par interne alerts i samme fil:
 | Nede     | Dersom det ikke finnes replicas av babylon | Så fort det er detektert |
 | Feilrate | Dersom det logges mye feil                 | Fortløpende              |
 | Backups  | Kopier av alerts sendt til teams           | Fortløpende              |
+
+# NAIS
+
+Vi har lagt til en ny blokk i [`nais.yaml`](https://doc.nais.io/nais-application/application/#cleanup) for å kunne konfigurere om og hva babylon vil gjøre med applikasjonen. Disse involverer hvorvidt babylon faktisk skal røre applikasjonen, strategien som babylon vil bruke (om den kan rulles tilbake og/eller skaleres ned) og hvor lang tid det tar fra babylon marker den til den faktisk blir slettet.
