@@ -1,4 +1,4 @@
-# Adoption papers
+# Overførsel
 
 ## Slackkanaler
 
@@ -28,14 +28,33 @@ Det er i tilegg et par interne alerts i samme fil:
 | Feilrate | Dersom det logges mye feil                 | Fortløpende              |
 | Backups  | Kopier av alerts sendt til teams           | Fortløpende              |
 
-## NAIS
-
-Vi har lagt til en ny blokk i [`nais.yaml`](https://doc.nais.io/nais-application/application/#cleanup) for å kunne konfigurere om og hva babylon vil gjøre med applikasjonen. Disse involverer hvorvidt Babylon faktisk skal røre applikasjonen, strategien som bestemmer om Babylon skal rulle tilbake og/eller skalere ned og hvor stort tidsrom mellom Babylon markerer den til en faktisk handling blir gjennomført.
-
 ### Flyt i Babylon
 
 ![UML-sequence diagram of primary loop](babylon-flow.svg)
 
+## NAIS
+
+Vi har lagt til en ny blokk i [`nais.yaml`](https://doc.nais.io/nais-application/application/#cleanup) for å kunne konfigurere om og hva babylon vil gjøre med applikasjonen. Disse involverer hvorvidt Babylon faktisk skal røre applikasjonen, strategien som bestemmer om Babylon skal rulle tilbake og/eller skalere ned og hvor stort tidsrom mellom Babylon markerer den til en faktisk handling blir gjennomført.
+
+
 ### Bruk av ingresser
 
 Babylon har åpne ingresser for øyeblikket, men disse trengs i utgangspunktet ikke. Det har imidlertid vært verdifullt å kunne bruke f.eks. https://babylon-gcp.dev.intern.nav.no/metrics til feilsøking under utvikling.
+
+## Bruk av Unleash
+
+Babylon bruker Unleash toggles til to ting i skrivende stund, til å toggle Slack-meldinger og til å fjerne alle firstDetected-annotasjoner. De heter henholdsvis `babylon_alerts` og `babylon_remove_first_detected_annotation`, og du finner de [her](https://unleash.nais.io/#/applications/babylon).
+
+## Datalagring
+
+### InfluxDB
+
+Siden Prometheus-data kun lever i 30-dager, har vi en InfluxDB-instans hvor data langtidslagres. Vi har kun ett measurement, ett field og fire tags.
+
+Fields: `slack_channel`
+
+Tags: `reason`, `team`, `name`, `cluster`
+
+### Prometheus/Grafana
+
+I vårt [Grafana-dashboard](https://grafana.nais.io/d/eLbtnGWnz/babylon?orgId=1) finnes visualisering av dataen vi logger til Prometheus og InfluxDB. 
